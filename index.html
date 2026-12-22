@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>꽃 사진과 음악</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #fff5f8;
+    text-align: center;
+}
+
+/* 꽃 사진 */
+.photo-box {
+    position: relative;
+    width: 60%;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.photo-box img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* 사진 안쪽 아래 음악 재생기 */
+.photo-box audio {
+    position: absolute;
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 85%;
+    max-width: 350px;
+    height: 40px;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="photo-box">
+
+    <img src="flower.jpg" alt="꽃 사진">
+
+    <audio controls>
+        <source src="music.mp3" type="audio/mpeg">
+    </audio>
+
+</div>
+
+</body>
+</html>
