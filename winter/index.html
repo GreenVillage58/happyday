@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+  <meta name="theme-color" content="#080d19">
+
+  <title>My Dream Space | 나의 홈페이지</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      font-family: Arial, sans-serif;
+      background: #080d19;
+      color: white;
+    }
+
+    /* 전체 화면 동영상 */
+    .video-background {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -2;
+    }
+
+    /* 동영상 어둡게 처리 */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(
+        135deg,
+        rgba(0,0,0,0.65),
+        rgba(10,20,50,0.45)
+      );
+      z-index: -1;
+    }
+
+    /* 상단 메뉴 */
+    header {
+      position: relative;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 25px 7%;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 23px;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+
+    nav {
+      display: flex;
+      gap: 25px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-size: 15px;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #66e0ff;
+    }
+
+    /* 메인 화면 */
+    .hero {
+      min-height: calc(100svh - 100px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 40px 20px 100px;
+    }
+
+    .hero h1 {
+      font-size: clamp(40px, 7vw, 85px);
+      margin-bottom: 25px;
+      letter-spacing: 3px;
+      animation: fadeIn 1.5s ease;
+    }
+
+    .hero p {
+      font-size: clamp(16px, 2vw, 22px);
+      line-height: 1.8;
+      color: #dddddd;
+      margin-bottom: 40px;
+      animation: fadeIn 2s ease;
+    }
+
+    /* 시작 버튼 */
+    .main-button {
+      display: inline-block;
+      padding: 16px 42px;
+      border-radius: 40px;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.5);
+      color: white;
+      text-decoration: none;
+      font-size: 16px;
+      backdrop-filter: blur(10px);
+      transition: 0.3s;
+    }
+
+    .main-button:hover {
+      background: white;
+      color: black;
+      transform: translateY(-4px);
+    }
+
+    /* 음악 컨트롤 */
+    .music-control {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      z-index: 10;
+    }
+
+    .music-button {
+      background: rgba(0,0,0,0.55);
+      border: 1px solid rgba(255,255,255,0.4);
+      color: white;
+      padding: 15px 22px;
+      border-radius: 50px;
+      cursor: pointer;
+      font-size: 15px;
+      backdrop-filter: blur(10px);
+      transition: 0.3s;
+    }
+
+    .music-button:hover {
+      background: rgba(255,255,255,0.25);
+    }
+
+    /* 하단 문구 */
+    footer {
+      position: fixed;
+      bottom: 20px;
+      left: 30px;
+      color: rgba(255,255,255,0.65);
+      font-size: 12px;
+    }
+
+    /* 등장 애니메이션 */
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* 모바일 최적화 */
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+        padding: 20px;
+      }
+
+      nav {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .hero {
+        min-height: calc(100svh - 135px);
+      }
+
+      .music-control {
+        bottom: 65px;
+        right: 15px;
+      }
+
+      footer {
+        left: 15px;
+        bottom: 15px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- 전체 화면 배경 동영상 -->
+  <video
+    class="video-background"
+    autoplay
+    muted
+    loop
+    playsinline
+    poster="poster.jpg"
+    aria-hidden="true"
+  >
+    <source src="background.mp4" type="video/mp4">
+  </video>
+
+  <!-- 어두운 오버레이 -->
+  <div class="overlay"></div>
+
+  <!-- 배경 음악 -->
+  <audio id="bgMusic" loop preload="none">
+    <source src="music.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- 상단 메뉴 -->
+  <header>
+
+    <div class="logo">
+      MY SPACE
+    </div>
+
+    <nav>
+      <a href="#home">HOME</a>
+      <a href="about.html">ABOUT</a>
+      <a href="gallery.html">GALLERY</a>
+      <a href="mailto:hello@example.com">CONTACT</a>
+    </nav>
+
+  </header>
+
+  <!-- 메인 콘텐츠 -->
+  <main class="hero" id="home">
+
+    <h1>
+      WELCOME TO<br>
+      MY WORLD
+    </h1>
+
+    <p>
+      나만의 특별한 공간에 오신 것을 환영합니다.<br>
+      음악과 영상이 함께하는 감성적인 홈페이지
+    </p>
+
+    <a href="about.html" class="main-button">
+      EXPLORE MORE →
+    </a>
+
+  </main>
+
+  <!-- 음악 버튼 -->
+  <div class="music-control">
+
+    <button
+      id="musicButton"
+      class="music-button"
+      type="button"
+      aria-pressed="false"
+    >
+      🎵 MUSIC OFF
+    </button>
+
+  </div>
+
+  <!-- 하단 -->
+  <footer>
+    © 2026 MY SPACE. All Rights Reserved.
+  </footer>
+
+  <script>
+    const music = document.getElementById("bgMusic");
+    const musicButton = document.getElementById("musicButton");
+    const video = document.querySelector(".video-background");
+
+    // 배경 음악 볼륨
+    music.volume = 0.4;
+
+    // 음악 재생 상태 표시
+    function updateMusicButton() {
+      const playing = !music.paused;
+
+      musicButton.textContent = playing
+        ? "🔊 MUSIC ON"
+        : "🎵 MUSIC OFF";
+
+      musicButton.setAttribute(
+        "aria-pressed",
+        String(playing)
+      );
+    }
+
+    // 음악 ON/OFF
+    musicButton.addEventListener("click", async () => {
+
+      if (music.paused) {
+        try {
+          await music.play();
+        } catch (error) {
+          console.error("음악 재생 실패:", error);
+          alert("음악 파일을 확인해 주세요.");
+        }
+      } else {
+        music.pause();
+      }
+
+      updateMusicButton();
+    });
+
+    music.addEventListener("play", updateMusicButton);
+    music.addEventListener("pause", updateMusicButton);
+    music.addEventListener("ended", updateMusicButton);
+
+    // 배경 동영상 재생 시도
+    video.play().catch(error => {
+      console.log("동영상 자동 재생 제한:", error);
+    });
+
+  </script>
+
+</body>
+</html>
