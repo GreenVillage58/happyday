@@ -2,9 +2,42 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8">
-  <title>Volcano</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Volcano 동영상</title>
+
+  <style>
+    body {
+      margin: 0;
+      padding: 20px;
+      background: #111;
+      color: white;
+      font-family: Arial, sans-serif;
+      text-align: center;
+    }
+
+    h1 {
+      margin-bottom: 30px;
+    }
+
+    video {
+      width: 100%;
+      max-width: 1000px;
+      height: auto;
+      border-radius: 12px;
+    }
+  </style>
 </head>
+
 <body>
-  <h1>Welcome to Volcano!</h1>
+
+  <h1>🌋 Volcano 동영상</h1>
+
+  <video controls playsinline preload="metadata">
+    <source src="video.mp4" type="video/mp4">
+    브라우저에서 동영상을 재생할 수 없습니다.
+  </video>
+
 </body>
 </html>
+
