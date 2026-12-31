@@ -38,4 +38,187 @@ body {
 
 /* 음악 버튼 위치 */
 .music-controls {
-    position: fixed
+    position: fixed;
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+}
+
+/* 작은 원형 아이콘 버튼 */
+.music-btn {
+    width: 38px;
+    height: 38px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    border-radius: 50%;
+
+    background: rgba(255, 182, 193, 0.9);
+    color: #222;
+
+    font-size: 17px;
+    cursor: pointer;
+
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+.music-btn:hover {
+    background: #ff85a2;
+}
+
+.music-btn:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 3px;
+}
+
+/* 상태 안내 */
+#status {
+    position: fixed;
+    top: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 20;
+
+    background: rgba(0,0,0,0.65);
+    color: white;
+
+    padding: 10px 15px;
+    border-radius: 15px;
+
+    font-size: 14px;
+    text-align: center;
+    max-width: 90%;
+}
+
+/* 모바일 */
+@media (max-width: 600px) {
+    .music-controls {
+        bottom: 12px;
+    }
+
+    .music-btn {
+        width: 34px;
+        height: 34px;
+        font-size: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- 움직이는 GIF 배경 -->
+<img
+    id="backgroundGif"
+    class="gif-background"
+    src="/happyday/new%20year/new%20year.gif"
+    alt="움직이는 새해 배경"
+>
+
+<!-- 배경음악 -->
+<audio id="bgMusic" loop preload="metadata">
+    <source
+        src="/happyday/new%20year/music.mp3"
+        type="audio/mpeg"
+    >
+</audio>
+
+<!-- 상태 표시 -->
+<div id="status" role="status" aria-live="polite">
+    GIF 불러오는 중...
+</div>
+
+<!-- 음악 아이콘 버튼 -->
+<div class="music-controls">
+    <button
+        class="music-btn"
+        type="button"
+        id="musicBtn"
+        aria-label="음악 재생"
+        aria-pressed="false"
+        title="음악 재생">
+        ▶
+    </button>
+</div>
+
+<script>
+const gif = document.getElementById("backgroundGif");
+const music = document.getElementById("bgMusic");
+const musicBtn = document.getElementById("musicBtn");
+const statusText = document.getElementById("status");
+
+music.volume = 0.5;
+
+// GIF 로딩 성공
+function gifLoaded() {
+    statusText.textContent = "✅ GIF 정상 표시";
+
+    setTimeout(() => {
+        if (statusText.textContent === "✅ GIF 정상 표시") {
+            statusText.style.display = "none";
+        }
+    }, 3000);
+}
+
+// GIF 로딩 실패
+function gifError() {
+    statusText.style.display = "block";
+    statusText.textContent =
+        "❌ GIF 파일을 불러오지 못했습니다.";
+}
+
+gif.addEventListener("load", gifLoaded);
+gif.addEventListener("error", gifError);
+
+if (gif.complete) {
+    if (gif.naturalWidth > 0) {
+        gifLoaded();
+    } else {
+        gifError();
+    }
+}
+
+// 음악 상태에 따라 아이콘 변경
+function updateMusicButton() {
+    const playing = !music.paused;
+
+    musicBtn.textContent = playing ? "⏸" : "▶";
+    musicBtn.setAttribute("aria-pressed", String(playing));
+    musicBtn.setAttribute(
+        "aria-label",
+        playing ? "음악 일시정지" : "음악 재생"
+    );
+    musicBtn.title = playing ? "음악 일시정지" : "음악 재생";
+}
+
+music.addEventListener("play", updateMusicButton);
+music.addEventListener("pause", updateMusicButton);
+music.addEventListener("ended", updateMusicButton);
+
+// 버튼 하나로 재생 / 일시정지
+musicBtn.addEventListener("click", async function() {
+    if (!music.paused) {
+        music.pause();
+        statusText.style.display = "block";
+        statusText.textContent = "⏸ 음악 일시정지";
+        return;
+    }
+
+    try {
+        await music.play();
+        statusText.style.display = "block";
+        statusText.textContent = "🎵 음악 재생 중";
+    } catch (error) {
+        statusText.style.display = "block";
+        statusText.textContent =
+            "❌ 음악 파일을 확인해 주세요.";
+    }
+});
+</script>
+
+</body>
+</html>
