@@ -22,12 +22,18 @@ html, body {
 
 /* 움직이는 GIF 전체화면 */
 .gif-background {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    z-index: 0;
+     position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 100vw;
+    height: 100vh;
+
+    object-fit: contain;
+
+    background-color: white;
+
+    z-index: 1;
 }
 
 /* 음악 버튼을 GIF 위에 표시 */
@@ -93,9 +99,11 @@ html, body {
 
 <!-- 움직이는 GIF 배경 -->
 <img
-    class="gif-background"
-    src="./new%20year.gif"
+      class="gif-background"
+    src="/happyday/new%20year/new%20year.gif"
     alt="움직이는 새해 배경"
+    onload="console.log('GIF 불러오기 성공')"
+    onerror="alert('GIF 파일을 불러오지 못했습니다.')"
 >
 
 <!-- 배경음악 -->
