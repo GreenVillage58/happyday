@@ -8,6 +8,8 @@
 <title>Happy Day 새해 홈페이지</title>
 
 <style>
+
+/* 기본 설정 */
 * {
     margin: 0;
     padding: 0;
@@ -25,41 +27,48 @@ body {
     overflow: hidden;
 }
 
-/* 전체화면 GIF 배경 */
+/* 전체화면 움직이는 GIF */
 .gif-background {
     position: fixed;
     inset: 0;
+
     width: 100%;
     height: 100%;
+
     object-fit: contain;
     background: white;
+
     z-index: 1;
 }
 
-/* 음악 버튼 위치 */
+/* 작은 음악 버튼 위치 */
 .music-controls {
     position: fixed;
-    bottom: 30px;
+    bottom: 15px;
     left: 50%;
     transform: translateX(-50%);
+
     z-index: 10;
 
-    padding: 12px;
-    border-radius: 35px;
-    background: rgba(0, 0, 0, 0.55);
+    padding: 5px;
+    border-radius: 25px;
+
+    background: rgba(0, 0, 0, 0.35);
 }
 
-/* 음악 버튼 디자인 */
+/* 작고 귀여운 음악 버튼 */
 .music-btn {
     border: none;
-    border-radius: 30px;
-    padding: 15px 28px;
+    border-radius: 20px;
+
+    padding: 7px 13px;
 
     background: #ffb6c1;
     color: #222;
 
-    font-size: 18px;
+    font-size: 12px;
     font-weight: bold;
+
     cursor: pointer;
 }
 
@@ -68,16 +77,17 @@ body {
 }
 
 .music-btn:focus-visible {
-    outline: 3px solid white;
-    outline-offset: 3px;
+    outline: 2px solid white;
+    outline-offset: 2px;
 }
 
-/* 상태 표시 */
+/* 상태 안내 */
 #status {
     position: fixed;
     top: 15px;
     left: 50%;
     transform: translateX(-50%);
+
     z-index: 20;
 
     background: rgba(0, 0, 0, 0.65);
@@ -85,6 +95,7 @@ body {
 
     padding: 10px 15px;
     border-radius: 15px;
+
     font-size: 14px;
     text-align: center;
     max-width: 90%;
@@ -92,21 +103,24 @@ body {
 
 /* 모바일 화면 */
 @media (max-width: 600px) {
+
     .music-controls {
-        bottom: 20px;
+        bottom: 12px;
     }
 
     .music-btn {
-        font-size: 16px;
-        padding: 12px 22px;
+        font-size: 11px;
+        padding: 6px 11px;
     }
+
 }
+
 </style>
 </head>
 
 <body>
 
-<!-- 움직이는 GIF -->
+<!-- 움직이는 GIF 배경 -->
 <img
     id="backgroundGif"
     class="gif-background"
@@ -127,8 +141,9 @@ body {
     GIF 불러오는 중...
 </div>
 
-<!-- 음악 버튼 하나 -->
+<!-- 작은 음악 버튼 하나 -->
 <div class="music-controls">
+
     <button
         class="music-btn"
         type="button"
@@ -136,19 +151,23 @@ body {
         aria-pressed="false">
         ▶ 음악 재생
     </button>
+
 </div>
 
 <script>
 
+// 요소 가져오기
 const gif = document.getElementById("backgroundGif");
 const music = document.getElementById("bgMusic");
 const musicBtn = document.getElementById("musicBtn");
 const statusText = document.getElementById("status");
 
+// 기본 볼륨
 music.volume = 0.5;
 
-// GIF 로딩 상태
+// GIF 로딩 성공
 function gifLoaded() {
+
     statusText.textContent = "✅ GIF 정상 표시";
 
     setTimeout(() => {
@@ -156,17 +175,23 @@ function gifLoaded() {
             statusText.style.display = "none";
         }
     }, 3000);
+
 }
 
+// GIF 로딩 실패
 function gifError() {
+
     statusText.style.display = "block";
     statusText.textContent =
         "❌ GIF 파일을 불러오지 못했습니다.";
+
 }
 
+// GIF 이벤트
 gif.addEventListener("load", gifLoaded);
 gif.addEventListener("error", gifError);
 
+// 캐시된 GIF 확인
 if (gif.complete) {
     if (gif.naturalWidth > 0) {
         gifLoaded();
@@ -177,37 +202,51 @@ if (gif.complete) {
 
 // 음악 버튼 상태 업데이트
 function updateMusicButton() {
+
     const playing = !music.paused;
 
     musicBtn.textContent = playing
         ? "⏸ 음악 정지"
         : "▶ 음악 재생";
 
-    musicBtn.setAttribute("aria-pressed", String(playing));
+    musicBtn.setAttribute(
+        "aria-pressed",
+        String(playing)
+    );
+
 }
 
+// 음악 상태 이벤트
 music.addEventListener("play", updateMusicButton);
 music.addEventListener("pause", updateMusicButton);
 music.addEventListener("ended", updateMusicButton);
 
-// 버튼 하나로 재생 / 정지
+// 버튼 하나로 음악 재생 / 정지
 musicBtn.addEventListener("click", async function() {
 
     if (!music.paused) {
+
         music.pause();
+
         statusText.style.display = "block";
         statusText.textContent = "⏸ 음악 정지";
+
         return;
     }
 
     try {
+
         await music.play();
+
         statusText.style.display = "block";
         statusText.textContent = "🎵 음악 재생 중";
+
     } catch (error) {
+
         statusText.style.display = "block";
         statusText.textContent =
             "❌ 음악 파일을 확인해 주세요.";
+
     }
 
 });
