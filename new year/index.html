@@ -5,10 +5,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>🌸 Happy Day 🌸</title>
+<title>🌸 Happy Day 새해 인사 🌸</title>
 
 <style>
 
+/* 기본 설정 */
 * {
     margin: 0;
     padding: 0;
@@ -21,210 +22,17 @@ html, body {
     font-family: "Malgun Gothic", sans-serif;
 }
 
-/* 전체화면 GIF 배경 */
-
 body {
     min-height: 100vh;
     min-height: 100dvh;
-
-    background-image: url("new%20year.gif");
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
+    background: #162d36;
+    color: white;
 
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
 
-    color: white;
     text-align: center;
-
-    position: relative;
-}
-
-/* 어두운 배경 효과 */
-
-body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,0.25);
-    z-index: 0;
-    pointer-events: none;
-}
-
-/* 제목 */
-
-.content {
-    position: relative;
-    z-index: 1;
-    width: 95%;
-    padding: 20px;
-    text-shadow: 2px 3px 8px black;
-}
-
-h1 {
-    font-size: clamp(32px, 6vw, 65px);
-    color: #fff5b5;
-    margin-bottom: 20px;
-}
-
-.subtitle {
-    font-size: clamp(18px, 3vw, 28px);
-}
-
-/* 음악 버튼 */
-
-.music-box {
-    position: relative;
-    z-index: 1;
-
-    margin-top: 50px;
-    margin-bottom: 25px;
-
-    background: rgba(0,0,0,0.55);
-    padding: 20px;
-
-    border-radius: 25px;
-    width: min(90%, 350px);
-}
-
-button {
-    padding: 12px 18px;
-    margin: 5px;
-
-    border: none;
-    border-radius: 25px;
-
-    background: #ffb6c1;
-    color: #222;
-
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-button:hover {
-    background: #ff80a0;
-}
-
-.volume {
-    margin-top: 15px;
-}
-
-input[type="range"] {
-    width: 180px;
-    max-width: 100%;
-    accent-color: #ffb6c1;
-}
-
-#status {
-    margin-top: 12px;
-    font-size: 14px;
-    min-height: 20px;
-}
-
-</style>
-
-</head>
-
-<body>
-
-<!-- 가운데 제목 -->
-
-<div class="content">
-
-    <h1>🌸 Happy Day 🌸</h1>
-
-    <div class="subtitle">
-        🎉 새해 복 많이 받으세요 🎉
-    </div>
-
-</div>
-
-<!-- 배경 음악 -->
-
-<audio id="bgMusic" loop preload="metadata">
-    <source src="music.mp3" type="audio/mpeg">
-</audio>
-
-<!-- 음악 조절 -->
-
-<div class="music-box">
-
-    <button type="button" onclick="playMusic()">
-        ▶ 음악 재생
-    </button>
-
-    <button type="button" onclick="stopMusic()">
-        ■ 음악 정지
-    </button>
-
-    <div class="volume">
-
-        🔊 음악 볼륨
-
-        <br><br>
-
-        <input
-            type="range"
-            min="0"
-            max="1"
-            step="0.05"
-            value="0.5"
-            aria-label="음악 볼륨"
-            oninput="changeVolume(this.value)"
-        >
-
-    </div>
-
-    <p id="status" aria-live="polite">
-        🎵 음악 재생 버튼을 눌러주세요
-    </p>
-
-</div>
-
-<script>
-
-const music = document.getElementById("bgMusic");
-const statusText = document.getElementById("status");
-
-music.volume = 0.5;
-
-async function playMusic() {
-
-    try {
-
-        await music.play();
-
-        statusText.textContent = "🎵 음악 재생 중";
-
-    } catch (error) {
-
-        statusText.textContent =
-            "음악 파일을 확인해 주세요.";
-
-    }
-
-}
-
-function stopMusic() {
-
-    music.pause();
-    music.currentTime = 0;
-
-    statusText.textContent = "⏹ 음악 정지";
-
-}
-
-function changeVolume(value) {
-
-    music.volume = Number(value);
-
-}
-
-</script>
-
-</body>
-</html>
+    padding: 25px 12px;
+    position:
