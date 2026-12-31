@@ -8,6 +8,8 @@
 <title>Happy Day 새해 홈페이지</title>
 
 <style>
+
+/* 기본 설정 */
 * {
     margin: 0;
     padding: 0;
@@ -17,27 +19,228 @@
 html, body {
     width: 100%;
     height: 100%;
+    margin: 0;
 }
 
 body {
-    background: white;
+    background-color: white;
     font-family: "Malgun Gothic", sans-serif;
     overflow: hidden;
 }
 
-/* 전체화면 GIF 배경 */
+/* 움직이는 GIF 배경 */
 .gif-background {
     position: fixed;
-    inset: 0;
+    top: 0;
+    left: 0;
+
     width: 100%;
     height: 100%;
+
     object-fit: contain;
-    background: white;
+    background-color: white;
+
     z-index: 1;
 }
 
-/* 음악 버튼 위치 */
+/* 음악 버튼 영역 */
 .music-controls {
     position: fixed;
     bottom: 30px;
-    left
+    left: 50%;
+    transform: translateX(-50%);
+
+    z-index: 10;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+
+    padding: 15px 20px;
+    border-radius: 30px;
+
+    background: rgba(0, 0, 0, 0.6);
+
+    width: max-content;
+    max-width: 95%;
+}
+
+/* 음악 버튼 */
+.music-btn {
+    border: none;
+    border-radius: 30px;
+
+    padding: 14px 22px;
+
+    background: #ffb6c1;
+    color: #222;
+
+    font-size: 17px;
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+.music-btn:hover {
+    background: #ff85a2;
+}
+
+.music-btn:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 3px;
+}
+
+/* 상태 안내 */
+#status {
+    position: fixed;
+    top: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    z-index: 20;
+
+    background: rgba(0, 0, 0, 0.65);
+    color: white;
+
+    padding: 10px 15px;
+    border-radius: 15px;
+
+    font-size: 14px;
+    text-align: center;
+    max-width: 90%;
+}
+
+/* 모바일 */
+@media (max-width: 600px) {
+
+    .music-controls {
+        bottom: 20px;
+        padding: 10px;
+        gap: 8px;
+    }
+
+    .music-btn {
+        font-size: 14px;
+        padding: 12px 15px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- 움직이는 GIF 배경 -->
+<img
+    id="backgroundGif"
+    class="gif-background"
+    src="/happyday/new%20year/new%20year.gif"
+    alt="움직이는 새해 배경"
+>
+
+<!-- 음악 파일 -->
+<audio id="bgMusic" loop preload="metadata">
+    <source
+        src="/happyday/new%20year/music.mp3"
+        type="audio/mpeg"
+    >
+</audio>
+
+<!-- 상태 표시 -->
+<div id="status" role="status" aria-live="polite">
+    GIF 불러오는 중...
+</div>
+
+<!-- 음악 버튼 -->
+<div class="music-controls">
+
+    <button
+        class="music-btn"
+        type="button"
+        id="playBtn">
+        ▶ 음악 재생
+    </button>
+
+    <button
+        class="music-btn"
+        type="button"
+        id="stopBtn">
+        ■ 음악 정지
+    </button>
+
+</div>
+
+<script>
+
+// 요소 가져오기
+const gif = document.getElementById("backgroundGif");
+const music = document.getElementById("bgMusic");
+const playBtn = document.getElementById("playBtn");
+const stopBtn = document.getElementById("stopBtn");
+const statusText = document.getElementById("status");
+
+// 기본 음악 볼륨
+music.volume = 0.5;
+
+// GIF 로딩 성공
+gif.addEventListener("load", function() {
+    statusText.textContent = "✅ GIF 정상 표시";
+    setTimeout(function() {
+        if (statusText.textContent === "✅ GIF 정상 표시") {
+            statusText.style.display = "none";
+        }
+    }, 3000);
+});
+
+// GIF 로딩 실패
+gif.addEventListener("error", function() {
+    statusText.style.display = "block";
+    statusText.textContent =
+        "❌ GIF 파일을 불러오지 못했습니다.";
+});
+
+// 이미 캐시된 이미지도 확인
+if (gif.complete) {
+    if (gif.naturalWidth > 0) {
+        statusText.textContent = "✅ GIF 정상 표시";
+        setTimeout(function() {
+            statusText.style.display = "none";
+        }, 3000);
+    } else {
+        statusText.textContent =
+            "❌ GIF 파일을 불러오지 못했습니다.";
+    }
+}
+
+// 음악 재생
+playBtn.addEventListener("click", async function() {
+
+    try {
+        await music.play();
+        statusText.style.display = "block";
+        statusText.textContent = "🎵 음악 재생 중";
+    } catch (error) {
+        statusText.style.display = "block";
+        statusText.textContent =
+            "❌ 음악 파일을 확인해 주세요.";
+    }
+
+});
+
+// 음악 정지
+stopBtn.addEventListener("click", function() {
+
+    music.pause();
+    music.currentTime = 0;
+
+    statusText.style.display = "block";
+    statusText.textContent = "⏹ 음악 정지";
+
+});
+
+</script>
+
+</body>
+</html>
