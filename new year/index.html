@@ -8,8 +8,6 @@
 <title>Happy Day 새해 홈페이지</title>
 
 <style>
-
-/* 기본 설정 */
 * {
     margin: 0;
     padding: 0;
@@ -19,61 +17,27 @@
 html, body {
     width: 100%;
     height: 100%;
-    margin: 0;
 }
 
 body {
-    background-color: white;
+    background: white;
     font-family: "Malgun Gothic", sans-serif;
     overflow: hidden;
 }
 
-/* 움직이는 GIF 배경 */
+/* 전체화면 GIF 배경 */
 .gif-background {
     position: fixed;
-    top: 0;
-    left: 0;
-
+    inset: 0;
     width: 100%;
     height: 100%;
-
     object-fit: contain;
-    background-color: white;
-
+    background: white;
     z-index: 1;
 }
 
-/* 음악 버튼 영역 */
+/* 음악 버튼 위치 */
 .music-controls {
     position: fixed;
     bottom: 30px;
-    left: 50%;
-    transform: translateX(-50%);
-
-    z-index: 10;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 12px;
-
-    padding: 15px 20px;
-    border-radius: 30px;
-
-    background: rgba(0, 0, 0, 0.6);
-
-    width: max-content;
-    max-width: 95%;
-}
-
-/* 음악 버튼 */
-.music-btn {
-    border: none;
-    border-radius: 30px;
-
-    padding: 14px 22px;
-
-    background: #ffb6c1;
-    color: #222;
-
-    font-size: 
+    left
