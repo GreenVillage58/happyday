@@ -25,19 +25,21 @@ body {
     overflow: hidden;
 }
 
-/* GIF를 화면 가득 크게 표시 */
+/* GIF를 화면 중앙에 절반 크기로 표시 */
 .gif-background {
     position: fixed;
+
     top: 50%;
     left: 50%;
 
-    width: 90%;
-    height: 90%;
+    width: 50vw;
+    height: 50vh;
 
     transform: translate(-50%, -50%);
-    object-fit: cover;
 
-    background: white;
+    object-fit: contain;
+    background: transparent;
+
     z-index: 1;
 }
 
